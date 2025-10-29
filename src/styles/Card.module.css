@@ -1,0 +1,197 @@
+.card {
+  width: 100px;
+  height: 140px;
+  border-radius: 8px;
+  background: white;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  display: inline-block;
+  margin: 0;
+  user-select: none;
+}
+
+.corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+}
+
+.topLeft {
+  top: 6px;
+  left: 6px;
+}
+
+.bottomRight {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.rank {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.suit {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* make the central area larger so pip positions have more room */
+  width: 72%;
+  height: 90%;
+  display: block;
+}
+
+.suitLarge {
+  font-size: 36px;
+}
+
+.pips {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pip {
+  position: absolute;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.faceLetter {
+  font-size: 42px;
+  font-weight: 700;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  text-align: center;
+}
+
+.tl {
+  top: 6%;
+  left: 8%;
+} /* top-left */
+.tr {
+  top: 6%;
+  right: 8%;
+} /* top-right */
+.ml {
+  top: 39%;
+  left: 8%;
+} /* middle-left */
+.mr {
+  top: 39%;
+  right: 8%;
+} /* middle-right */
+.bl {
+  bottom: 6%;
+  left: 8%;
+  transform: rotate(180deg);
+} /* bottom-left */
+.br {
+  bottom: 6%;
+  right: 8%;
+  transform: rotate(180deg);
+} /* bottom-right */
+.tc {
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+} /* top-center */
+.bc {
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+} /* bottom-center */
+.c {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+} /* center */
+.cl {
+  top: 50%;
+  left: 22%;
+  transform: translateY(-50%);
+} /* center-left */
+.cr {
+  top: 50%;
+  right: 22%;
+  transform: translateY(-50%);
+} /* center-right */
+.bcc {
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+} /* bottom-center-center */
+.tcc {
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+} /* top-center-center */
+.clc {
+  top: 37%;
+  left: 8%;
+  transform: translateY(-50%);
+} /* center-left-center */
+.crc {
+  top: 37%;
+  right: 8%;
+  transform: translateY(-50%);
+} /* center-right-center */
+.ccl {
+  bottom: 27%;
+  left: 8%;
+  transform: rotate(180deg);
+} /* center-center-left */
+.ccr {
+  bottom: 27%;
+  right: 8%;
+  transform: rotate(180deg);
+} /* center-center-right */
+
+.red {
+  color: #d7263d;
+}
+
+.black {
+  color: #111;
+}
+
+.card:hover,
+.wrap:hover {
+  transform: rotate3d(1, 1, 0, 20deg);
+  transition: transform 0.15s ease-out;
+}
+
+.wrap {
+  display: inline-block; /* shrink-to-fit so border wraps only the card */
+  width: fit-content;
+  padding: 6px; /* space for the electric border */
+}
+
+.back {
+  width: 100px;
+  height: 140px;
+  background-color: #d7263d;
+  background-image: 
+    linear-gradient(-45deg, white 25%, transparent 25%),
+    linear-gradient(-45deg, white 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, white 75%),
+    linear-gradient(45deg, transparent 75%, white 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  border-radius: 8px;
+  border: 2px solid white;
+}

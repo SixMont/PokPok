@@ -1,0 +1,25 @@
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-bottom: 64px;
+}
+
+.scoreBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  color: #000000;
+  background: white;
+  cursor: pointer;
+  font-weight: 700;
+  height: 40px;
+  width: auto;
+  padding: 0 16px;
+  white-space: nowrap;
+  min-width: 80px;
+}

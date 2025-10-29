@@ -1,0 +1,86 @@
+import type { Card } from "../components/Card";
+import { playSound } from "./audioManager";
+import drawCardSound from "../assets/sounds/drawCard.mp3"
+
+const deck: Card[] = [
+  { rank: "A", suit: "heart" },
+  { rank: "2", suit: "heart" },
+  { rank: "3", suit: "heart" },
+  { rank: "4", suit: "heart" },
+  { rank: "5", suit: "heart" },
+  { rank: "6", suit: "heart" },
+  { rank: "7", suit: "heart" },
+  { rank: "8", suit: "heart" },
+  { rank: "9", suit: "heart" },
+  { rank: "10", suit: "heart" },
+  { rank: "J", suit: "heart" },
+  { rank: "Q", suit: "heart" },
+  { rank: "K", suit: "heart" },
+  { rank: "A", suit: "diamond" },
+  { rank: "2", suit: "diamond" },
+  { rank: "3", suit: "diamond" },
+  { rank: "4", suit: "diamond" },
+  { rank: "5", suit: "diamond" },
+  { rank: "6", suit: "diamond" },
+  { rank: "7", suit: "diamond" },
+  { rank: "8", suit: "diamond" },
+  { rank: "9", suit: "diamond" },
+  { rank: "10", suit: "diamond" },
+  { rank: "J", suit: "diamond" },
+  { rank: "Q", suit: "diamond" },
+  { rank: "K", suit: "diamond" },
+  { rank: "A", suit: "club" },
+  { rank: "2", suit: "club" },
+  { rank: "3", suit: "club" },
+  { rank: "4", suit: "club" },
+  { rank: "5", suit: "club" },
+  { rank: "6", suit: "club" },
+  { rank: "7", suit: "club" },
+  { rank: "8", suit: "club" },
+  { rank: "9", suit: "club" },
+  { rank: "10", suit: "club" },
+  { rank: "J", suit: "club" },
+  { rank: "Q", suit: "club" },
+  { rank: "K", suit: "club" },
+  { rank: "A", suit: "spade" },
+  { rank: "2", suit: "spade" },
+  { rank: "3", suit: "spade" },
+  { rank: "4", suit: "spade" },
+  { rank: "5", suit: "spade" },
+  { rank: "6", suit: "spade" },
+  { rank: "7", suit: "spade" },
+  { rank: "8", suit: "spade" },
+  { rank: "9", suit: "spade" },
+  { rank: "10", suit: "spade" },
+  { rank: "J", suit: "spade" },
+  { rank: "Q", suit: "spade" },
+  { rank: "K", suit: "spade" },
+]
+
+export function getDeck() {
+  return [...deck]
+}
+
+export function shuffleDeck(deckToShuffle: Card[]) {
+  const shuffledDeck = [...deckToShuffle]
+    for (let i = shuffledDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        const temp = shuffledDeck[i]
+        shuffledDeck[i] = shuffledDeck[j]
+        shuffledDeck[j] = temp
+    }
+    return shuffledDeck
+}
+
+export function drawCard(n: number, cards: Card[]) {
+  playSound(drawCardSound)
+  const deckCopy = [...cards]
+  const drawnCards = deckCopy.splice(-n)
+  return { drawnCards, newDeck: deckCopy }
+}
+
+export function addCardToBottom(card: Card, cards: Card[]) {
+  const deckCopy = [...cards]
+  deckCopy.unshift(card)
+  return deckCopy
+}

@@ -1,0 +1,52 @@
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 400px;
+  background: white;
+  transition: transform 260ms ease;
+  z-index: 1200;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border: 1px solid #eee;
+}
+
+.left {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.left.open {
+  transform: translateX(0);
+}
+
+.right {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.right.open {
+  transform: translateX(0);
+}
+
+.toggleBtn {
+  position: fixed;
+  top: 0px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1300;
+}
+
+.toggleLeft {
+  left: 50px;
+}
+
+.toggleRight {
+  right: 50px;
+}

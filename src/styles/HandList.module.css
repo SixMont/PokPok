@@ -1,0 +1,40 @@
+.handList {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding: 16px;
+  width: 100%;
+
+  /* Limite seulement la hauteur pour créer une barre de scroll si nécessaire */
+  max-height: calc(
+    100vh - 80px
+  ); /* ajuste 80px si tu veux plus ou moins d'espace haut/bas */
+  overflow-y: auto;
+}
+
+.handList ul {
+  margin: 8px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handList li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: 600;
+  gap: 12px;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.empty {
+  color: black;
+  font-weight: 600;
+  padding: 8px 0;
+  text-align: center;
+}
